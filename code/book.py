@@ -8,3 +8,7 @@ class Book:
         self.description = description
         self.fb2_path = fb2_path
         self.cover_path = cover_path
+    
+
+    def get_information(self):
+        return f"{self.author} - {self.title}"

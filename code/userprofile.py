@@ -8,11 +8,11 @@ class UserProfile:
         self.learning_rate = 0.2
 
 
-    def update_interests(self, book_vector: list[float], feedback_weight: float) -> None:
+    def update_interests(self, book_vector: list[float], progress: int) -> None:
         book_vector = np.array(book_vector, dtype=float)
         book_vector /= np.sum(book_vector)
 
-        self.genre_vector = (self.genre_vector + self.learning_rate * feedback_weight * (book_vector - self.genre_vector))
+        self.genre_vector = (self.genre_vector + self.learning_rate * self.get_feedback_weight(progress) * (book_vector - self.genre_vector))
         self.genre_vector /= np.sum(self.genre_vector)
 
 
